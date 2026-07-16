@@ -5,7 +5,7 @@
  */
 
 define('DB_HOST', 'tokaido.proxy.rlwy.net:38432');
-define('DB_NAME', 'railway');
+define('DB_NAME', 'ekip_bilgisayar');
 define('DB_USER', 'root');
 define('DB_PASS', 'FGouNLRCXHUUHjBMzeMjHxTmWbyFBMWJ');
 define('DB_CHARSET', 'utf8mb4');
