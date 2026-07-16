@@ -8,7 +8,7 @@ define('DB_HOST', 'tokaido.proxy.rlwy.net:38432');
 define('DB_NAME', 'railway');
 define('DB_USER', 'root');
 define('DB_PASS', 'FGouNLRCXHUUHjBMzeMjHxTmWbyFBMWJ');
-define('DB_CHARSET', 'utf8mb4_unicode_ci');
+define('DB_CHARSET', 'utf8mb4');
 
 try {
     $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET;
