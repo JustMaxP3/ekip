@@ -1,0 +1,123 @@
+<?php
+require_once __DIR__ . '/config/config.php';
+$pageTitle = 'Anasayfa';
+
+$featured = $pdo->query('SELECT p.*, c.name AS category_name FROM products p LEFT JOIN categories c ON p.category_id=c.id ORDER BY p.created_at DESC LIMIT 4')->fetchAll();
+
+include __DIR__ . '/includes/header.php';
+?>
+<section class="hero mb-5">
+  <div class="row align-items-center">
+    <div class="col-lg-7">
+      <span class="badge bg-primary-subtle text-primary-emphasis mb-3">Bilişim Çözümleri</span>
+      <h1 class="display-4 fw-bold mb-3">İşinizi Büyüten <span class="text-primary">Teknoloji Ortağı</span></h1>
+      <p class="lead mb-4 text-muted">Donanım tedariğinden ağ altyapısına, güvenlik sistemlerinden 7/24 teknik desteğe kadar tüm bilişim ihtiyaçlarınız için tek adres.</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="<?= url('urunler.php') ?>" class="btn btn-primary btn-lg"><i class="bi bi-box-seam"></i> Ürünleri Keşfedin</a>
+        <a href="<?= url('cart.php') ?>" class="btn btn-success btn-lg"><i class="bi bi-upc-scan"></i> Barkodla Satış</a>
+        <a href="<?= url('iletisim.php') ?>" class="btn btn-outline-primary btn-lg">İletişim</a>
+      </div>
+      <div class="d-flex gap-4 mt-4 text-muted small flex-wrap">
+        <span><i class="bi bi-check-circle-fill text-success"></i> Hızlı teslimat</span>
+        <span><i class="bi bi-check-circle-fill text-success"></i> Uygun fiyat garantisi</span>
+        <span><i class="bi bi-check-circle-fill text-success"></i> Yerinde servis</span>
+      </div>
+    </div>
+    <div class="col-lg-5 text-center d-none d-lg-block">
+      <i class="bi bi-pc-display" style="font-size: 14rem; color: var(--brand); opacity:.85;"></i>
+    </div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Öne Çıkan Hizmetlerimiz</h2>
+    <p class="text-muted">Bilişim altyapınızın her katmanında yanınızdayız.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-tools"></i></div><h5>Teknik Servis</h5><p class="text-muted mb-0">Uzaktan ve yerinde profesyonel destek, aynı gün müdahale.</p></div></div>
+    <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-router"></i></div><h5>Ağ Altyapısı</h5><p class="text-muted mb-0">Kurumsal kablolu/kablosuz ağ tasarımı ve kurulumu.</p></div></div>
+    <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-shield-check"></i></div><h5>Güvenlik</h5><p class="text-muted mb-0">Firewall, IP kamera ve veri güvenliği çözümleri.</p></div></div>
+    <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-cart-check"></i></div><h5>Donanım Satışı</h5><p class="text-muted mb-0">Barkodlu stok yönetimi ile hızlı satış deneyimi.</p></div></div>
+    <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-cloud-arrow-up"></i></div><h5>Bulut & Yedekleme</h5><p class="text-muted mb-0">Verilerinizi güvence altına alan bulut çözümleri.</p></div></div>
+    <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-headset"></i></div><h5>7/24 Destek</h5><p class="text-muted mb-0">Kesintisiz iş süreçleri için sürekli destek hattı.</p></div></div>
+  </div>
+</section>
+
+<section class="mb-5">
+  <div class="p-4 p-lg-5 rounded-4 bg-body-tertiary">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-7">
+        <h3 class="fw-bold mb-3">Neden Ekip Bilgisayar?</h3>
+        <div class="row g-3">
+          <div class="col-md-6"><div class="d-flex gap-3"><i class="bi bi-award-fill text-primary fs-3"></i><div><strong>15+ Yıl Deneyim</strong><div class="text-muted small">Sektörde birikimli, uzman kadro.</div></div></div></div>
+          <div class="col-md-6"><div class="d-flex gap-3"><i class="bi bi-lightning-charge-fill text-primary fs-3"></i><div><strong>Hızlı Çözüm</strong><div class="text-muted small">Aynı gün destek, hızlı müdahale.</div></div></div></div>
+          <div class="col-md-6"><div class="d-flex gap-3"><i class="bi bi-shield-lock-fill text-primary fs-3"></i><div><strong>Güvenli & Şeffaf</strong><div class="text-muted small">Şeffaf fiyatlandırma, tam garanti.</div></div></div></div>
+          <div class="col-md-6"><div class="d-flex gap-3"><i class="bi bi-people-fill text-primary fs-3"></i><div><strong>500+ Mutlu Müşteri</strong><div class="text-muted small">Kurumsal ve bireysel referanslar.</div></div></div></div>
+        </div>
+      </div>
+      <div class="col-lg-5 text-center">
+        <div class="row g-3">
+          <div class="col-6"><div class="p-3 bg-body rounded-3"><div class="display-6 fw-bold text-primary">15+</div><small class="text-muted">Yıl Deneyim</small></div></div>
+          <div class="col-6"><div class="p-3 bg-body rounded-3"><div class="display-6 fw-bold text-primary">500+</div><small class="text-muted">Müşteri</small></div></div>
+          <div class="col-6"><div class="p-3 bg-body rounded-3"><div class="display-6 fw-bold text-primary">1200+</div><small class="text-muted">Tamamlanan Proje</small></div></div>
+          <div class="col-6"><div class="p-3 bg-body rounded-3"><div class="display-6 fw-bold text-primary">24/7</div><small class="text-muted">Destek</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<?php if ($featured): ?>
+<section class="mb-5">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h3 m-0 fw-bold">Öne Çıkan Ürünler</h2>
+    <a href="<?= url('urunler.php') ?>" class="btn btn-sm btn-outline-primary">Tümü <i class="bi bi-arrow-right"></i></a>
+  </div>
+  <div class="row g-3">
+    <?php foreach ($featured as $p): ?>
+      <div class="col-6 col-md-3">
+        <div class="card product-card h-100">
+          <?php $img = $p['image'] ? url(UPLOAD_URL . '/' . $p['image']) : 'https://placehold.co/400x300?text=Urun'; ?>
+          <img src="<?= e($img) ?>" class="product-img card-img-top" alt="<?= e($p['name']) ?>">
+          <div class="card-body">
+            <?php if ($p['category_name']): ?><small class="text-muted"><?= e($p['category_name']) ?></small><?php endif; ?>
+            <h6 class="card-title text-truncate mt-1"><?= e($p['name']) ?></h6>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-primary"><?= format_price((float)$p['price']) ?></span>
+              <?php if ($p['barcode']): ?><small class="text-muted"><i class="bi bi-upc"></i></small><?php endif; ?>
+            </div>
+          </div>
+        </div>
+      </div>
+    <?php endforeach; ?>
+  </div>
+</section>
+<?php endif; ?>
+
+<section class="mb-5">
+  <h2 class="fw-bold mb-4 text-center">Sıkça Sorulan Sorular</h2>
+  <div class="accordion" id="faqHome">
+    <?php $faqs = [
+      ['Hangi bölgelerde hizmet veriyorsunuz?','Şehir merkezi ve çevre ilçelere yerinde teknik servis, Türkiye geneline kargo ile donanım tedariği sağlıyoruz.'],
+      ['Aynı gün servis mümkün mü?','Evet, mesai saatleri içinde iletilen çoğu arıza aynı gün içerisinde çözüme kavuşturulur.'],
+      ['Kurumsal fatura kesiyor musunuz?','Tüm satış ve hizmetlerimiz için kurumsal e-fatura düzenliyoruz.'],
+      ['Garanti süresi nedir?','Ürünlerimiz üretici garantisi altındadır. Servis işlemlerimizde işçilik garantisi sunulur.'],
+    ]; foreach ($faqs as $i=>$f): ?>
+      <div class="accordion-item">
+        <h2 class="accordion-header"><button class="accordion-button <?= $i>0?'collapsed':'' ?>" type="button" data-bs-toggle="collapse" data-bs-target="#faq<?= $i ?>"><?= e($f[0]) ?></button></h2>
+        <div id="faq<?= $i ?>" class="accordion-collapse collapse <?= $i===0?'show':'' ?>" data-bs-parent="#faqHome"><div class="accordion-body text-muted"><?= e($f[1]) ?></div></div>
+      </div>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<section class="mb-2">
+  <div class="p-4 p-lg-5 rounded-4 text-center" style="background: linear-gradient(135deg, var(--brand), var(--brand-dark)); color: #fff;">
+    <h3 class="fw-bold">Projeleriniz için hazır mıyız?</h3>
+    <p class="mb-4 opacity-75">Bilişim ihtiyaçlarınızı birlikte planlayalım. Ücretsiz keşif ve teklif için bize ulaşın.</p>
+    <a href="<?= url('iletisim.php') ?>" class="btn btn-light btn-lg"><i class="bi bi-telephone"></i> İletişime Geç</a>
+  </div>
+</section>
+
+<?php include __DIR__ . '/includes/footer.php'; ?>
