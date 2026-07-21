@@ -4,10 +4,10 @@
  * Sunucunuza göre kullanıcı adı / parola / veritabanı adını düzenleyin.
  */
 
-define('DB_HOST', '127.0.0.1');
+define('DB_HOST', 'tokaido.proxy.rlwy.net:38432');
 define('DB_NAME', 'ekip_bilgisayar');
 define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_PASS', 'FGouNLRCXHUUHjBMzeMjHxTmWbyFBMWJ');
 define('DB_CHARSET', 'utf8mb4');
 
 try {
